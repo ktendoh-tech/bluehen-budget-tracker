@@ -121,7 +121,7 @@ def list_user_transactions(state: State,
            Page: returns a page of all the listed user transactions
            
     """
-if current_description == "" or current_amount == "" or current_category == "" or date == "":
+    if current_description == "" or current_amount == "" or current_category == "" or date == "":
         return Page(state, [
             Text("Please fill in all fields."),
             Button("Go Back", "add_transaction")
@@ -557,4 +557,3 @@ start_server(State(transactions=[], monthly_budget=0.0, savings_goal=0.0, search
           
         
             
-
