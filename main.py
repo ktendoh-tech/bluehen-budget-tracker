@@ -417,8 +417,7 @@ def display_search_category(state: State, category_search: str)-> Page:
            Page: is a page that returns the results of what the user searched
     """
     category_list = [
-        Text("Search Results:"),
-        Button("Home", "index")
+        Text("Search Results:")
     ]
     for transaction in state.transactions:
         if category_search == transaction.category:
@@ -429,6 +428,15 @@ def display_search_category(state: State, category_search: str)-> Page:
     transaction.transaction_type + " " +
     transaction.date
 ))
+
+    if len(category_list) == 1:
+        return Page(state, [
+            Text("Nothing found. No transactions match that category."),
+            Button("Try Again", "search_category"),
+            Button("Home", "index")
+        ])
+
+    category_list.append(Button("Home", "index"))
     return Page(state, category_list)
 
 #display_search_category Unit Tests
@@ -546,6 +554,7 @@ assert_equal(len(state.transactions), 2)
 
 
 start_server(State(transactions=[], monthly_budget=0.0, savings_goal=0.0, search_query="", selected_category="", total_savings=0.0, balance=0.0))        
+          
         
             
 
