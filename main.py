@@ -121,7 +121,12 @@ def list_user_transactions(state: State,
            Page: returns a page of all the listed user transactions
            
     """
-
+if current_description == "" or current_amount == "" or current_category == "" or date == "":
+        return Page(state, [
+            Text("Please fill in all fields."),
+            Button("Go Back", "add_transaction")
+        ])
+    
     amount = float(current_amount)
     new_transaction = Transaction(current_description, amount, current_category, type_choice, date)
     state.transactions.append(new_transaction)
